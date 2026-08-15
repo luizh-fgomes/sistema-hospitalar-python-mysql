@@ -38,12 +38,12 @@ O sistema permite o gerenciamento de pacientes, médicos e consultas através de
 
 ## 🚀 Tecnologias utilizadas
 
-- **Python**
-- **MySQL**
-- **mysql-connector-python**
-- **python-dotenv**
-- **Git**
-- **GitHub**
+- Python
+- MySQL
+- mysql-connector-python
+- python-dotenv
+- Git
+- GitHub
 
 ---
 
@@ -65,67 +65,45 @@ sistema-hospitalar-python-mysql/
 ├── README.md
 ├── .gitignore
 └── .env.example
+```
 
-📄 Principais arquivos
+### 📄 Principais arquivos
 
-main.py
+**`main.py`**
 
 Responsável por iniciar o sistema e apresentar o menu principal.
 
-menu.py
+**`menu.py`**
 
-Responsável pelos menus interativos e pela navegação entre pacientes, médicos e consultas, utilizando match case.
+Responsável pelos menus interativos e pela navegação entre pacientes, médicos e consultas, utilizando `match case`.
 
-database.py
+**`database.py`**
 
 Responsável pela conexão entre a aplicação Python e o banco de dados MySQL.
 
-paciente.py
+**`paciente.py`**
 
 Contém as operações CRUD relacionadas aos pacientes.
 
-medico.py
+**`medico.py`**
 
 Contém as operações CRUD relacionadas aos médicos.
 
-consulta.py
+**`consulta.py`**
 
 Contém as operações CRUD relacionadas às consultas, incluindo validações relacionadas aos pacientes e médicos.
 
-requirements.txt
+**`requirements.txt`**
 
 Contém as dependências necessárias para executar o projeto.
 
-.env.example
+**`.env.example`**
 
 Arquivo de exemplo das variáveis de ambiente utilizadas para configurar a conexão com o banco de dados.
 
-.gitignore
+**`.gitignore`**
 
 Define arquivos e pastas que não devem ser enviados para o GitHub, como o ambiente virtual e informações sensíveis.
-
-
----
-
-### 🧠 O que estamos fazendo aqui?
-
-Estamos mostrando que você **não simplesmente jogou todo o código em um arquivo**.
-
-Você organizou:
-
-```text
-main.py
-   ↓
-menu.py
-   ↓
-componentes/
-   ├── paciente.py
-   ├── medico.py
-   └── consulta.py
-   ↓
-database.py
-   ↓
-MySQL
 
 ---
 
@@ -153,25 +131,17 @@ consulta
    │ id_medico
    │
 medico
+```
 
+A tabela `consulta` utiliza:
 
-### 🧠 Por que vale a pena colocar isso?
+- `id_paciente` como chave estrangeira para `paciente`
+- `id_medico` como chave estrangeira para `medico`
 
-Porque alguém olhando seu projeto vai perceber que você sabe trabalhar com:
+Esses relacionamentos ajudam a manter a integridade dos dados no banco.
 
-**Python → MySQL → relacionamentos → Foreign Keys → validações**
+Durante o cadastro de uma consulta, o sistema verifica se o paciente e o médico informados existem no banco antes de realizar o cadastro.
 
-E isso é muito mais interessante para seu portfólio do que simplesmente escrever "fiz um CRUD".
-
----
-
-## 📝 PASSO 5 — Segurança
-
-Depois desse bloco, vamos explicar a parte do `.env` que acabamos de implementar.
-
-Adicione:
-
-```markdown
 ---
 
 ## 🔐 Configuração e segurança
@@ -185,6 +155,11 @@ DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=sua_senha
 DB_DATABASE=sistema_hospital
+```
+
+O arquivo `.env` não é enviado ao GitHub, pois está incluído no `.gitignore`.
+
+O arquivo `.env.example` está disponível no projeto como modelo para configuração das variáveis de ambiente.
 
 ---
 
@@ -194,58 +169,58 @@ DB_DATABASE=sistema_hospital
 
 ```bash
 git clone https://github.com/luizh-fgomes/sistema-hospitalar-python-mysql.git
+```
 
-2. Entre na pasta do projeto
+### 2. Entre na pasta do projeto
+
+```bash
 cd sistema-hospitalar-python-mysql
-3. Crie um ambiente virtual
+```
+
+### 3. Crie um ambiente virtual
+
+```bash
 python3 -m venv .venv
-4. Ative o ambiente virtual
+```
+
+### 4. Ative o ambiente virtual
 
 No macOS/Linux:
 
+```bash
 source .venv/bin/activate
-5. Instale as dependências
+```
+
+### 5. Instale as dependências
+
+```bash
 pip install -r requirements.txt
-6. Configure o banco de dados
+```
+
+### 6. Configure o banco de dados
 
 Crie um banco de dados MySQL chamado:
 
+```text
 sistema_hospital
+```
 
-Depois, crie um arquivo .env na raiz do projeto com suas credenciais:
+Depois, crie um arquivo `.env` na raiz do projeto com suas credenciais:
 
+```env
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=sua_senha
 DB_DATABASE=sistema_hospital
-7. Execute o sistema
+```
+
+### 7. Execute o sistema
+
+```bash
 python3 main.py
+```
 
 Após executar, o menu principal será exibido no terminal.
-
----
-
-
-## 🧠 O que essa seção explica?
-
-Basicamente:
-
-```text
-GitHub
-   ↓
-git clone
-   ↓
-cria .venv
-   ↓
-instala dependências
-   ↓
-configura MySQL
-   ↓
-cria .env
-   ↓
-python3 main.py
-   ↓
-🏥 Sistema Hospitalar
 
 ---
 
@@ -270,13 +245,13 @@ Durante o desenvolvimento deste projeto, pude praticar e consolidar conhecimento
 - Organização de projetos
 - Git e GitHub
 
-Além da parte técnica, o projeto também me ajudou a desenvolver a capacidade de identificar e corrigir erros durante o desenvolvimento, principalmente relacionados à integração entre Python e MySQL.
+Além da parte técnica, o projeto também proporcionou prática na identificação e correção de erros durante o desenvolvimento, principalmente relacionados à integração entre Python e MySQL.
 
 ---
 
 ## 👨‍💻 Autor
 
-** Luiz Henrique de França Gomes **
+**Luiz Henrique de França Gomes**
 
 Estudante de Análise e Desenvolvimento de Sistemas (FIAP), com interesse em programação, bancos de dados e análise de dados.
 
